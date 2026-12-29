@@ -4,10 +4,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOVA VISUALS | Official Website</title>
-<meta name="description" content="Willkommen bei NOVA VISUALS – deiner FiveM Community.">
+<title>NOVA VISUALS | Official</title>
+<meta name="description" content="NOVA VISUALS – Hochwertige Designs und Visuals für deine FiveM-Community.">
 
 <style>
+:root {
+    --bg: #080808;
+    --panel: #121212;
+    --silver: #d8d8d8;
+    --muted: #999;
+    --border: rgba(255,255,255,.10);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -16,94 +24,72 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #080808;
+    background: var(--bg);
     color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
     overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
 header {
     position: fixed;
     top: 0;
     width: 100%;
-    padding: 15px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(8,8,8,.88);
-    border-bottom: 1px solid #292929;
     z-index: 100;
+    background: rgba(8,8,8,.88);
     backdrop-filter: blur(15px);
-    animation: headerIn 1s ease both;
+    border-bottom: 1px solid var(--border);
 }
 
-@keyframes headerIn {
-    from { opacity: 0; transform: translateY(-30px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.brand {
+.nav {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
     display: flex;
     align-items: center;
-    gap: 12px;
-    color: white;
-    text-decoration: none;
-    font-size: 19px;
+    justify-content: space-between;
+}
+
+.logo-text {
+    font-size: 25px;
     font-weight: 900;
     letter-spacing: 2px;
+    color: #eee;
+    white-space: nowrap;
+    text-shadow: 0 0 18px rgba(255,255,255,.2);
 }
 
-.brand img {
-    width: 48px;
-    height: 48px;
-    object-fit: contain;
-    filter: drop-shadow(0 0 8px rgba(220,220,220,.4));
-    transition: .4s;
+nav {
+    display: flex;
+    gap: 27px;
 }
-
-.brand:hover img {
-    transform: rotate(-8deg) scale(1.12);
-    filter: drop-shadow(0 0 18px rgba(255,255,255,.8));
-}
-
-.brand span { color: #bdbdbd; }
-
-nav { display: flex; gap: 28px; }
 
 nav a {
-    color: #bdbdbd;
-    text-decoration: none;
+    color: #aaa;
     font-size: 14px;
     transition: .3s;
-    position: relative;
 }
 
-nav a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -7px;
-    width: 0;
-    height: 2px;
-    background: #ddd;
-    transition: .3s;
+nav a:hover {
+    color: white;
 }
-
-nav a:hover { color: #fff; }
-nav a:hover::after { width: 100%; }
 
 .hero {
     min-height: 100vh;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     text-align: center;
     padding: 130px 20px 80px;
-    background:
-        radial-gradient(ellipse at 50% 40%,#383838 0%,#171717 38%,#080808 75%);
     position: relative;
     overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(180,180,180,.12), transparent 55%),
+        linear-gradient(180deg, #101010, #080808);
 }
 
 .hero::before {
@@ -111,218 +97,248 @@ nav a:hover::after { width: 100%; }
     position: absolute;
     width: 500px;
     height: 500px;
-    background: rgba(210,210,210,.07);
-    filter: blur(100px);
     border-radius: 50%;
-    animation: lightMove 9s ease-in-out infinite alternate;
-    pointer-events: none;
+    background: rgba(255,255,255,.035);
+    filter: blur(100px);
+    animation: glow 6s ease-in-out infinite alternate;
 }
 
-@keyframes lightMove {
-    from { transform: translate(-100px,-50px); }
-    to { transform: translate(100px,80px); }
-}
-
-.hero > * {
+.hero-content {
     position: relative;
-    z-index: 1;
-    animation: fadeUp 1s ease both;
+    z-index: 2;
+    animation: appear 1.2s ease both;
 }
 
-.hero-logo {
-    width: 230px;
-    height: 230px;
-    object-fit: contain;
-    margin-bottom: 20px;
-    filter: drop-shadow(0 0 25px rgba(220,220,220,.4));
-    animation: float 4s ease-in-out infinite, logoGlow 3s ease-in-out infinite alternate;
-}
-
-@keyframes float {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
-}
-
-@keyframes logoGlow {
-    from { filter: drop-shadow(0 0 12px rgba(220,220,220,.2)); }
-    to { filter: drop-shadow(0 0 35px rgba(255,255,255,.65)); }
-}
-
-@keyframes fadeUp {
-    from { opacity: 0; transform: translateY(35px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.tag {
-    color: #d0d0d0;
-    border: 1px solid #656565;
-    padding: 9px 20px;
-    border-radius: 30px;
-    font-size: 11px;
-    letter-spacing: 3px;
-    margin-bottom: 22px;
+.eyebrow {
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
 }
 
 .hero h1 {
-    font-size: clamp(38px,8vw,75px);
-    letter-spacing: 5px;
+    font-size: clamp(45px, 9vw, 105px);
     font-weight: 900;
+    letter-spacing: -4px;
+    color: #eee;
+    text-shadow: 0 0 35px rgba(255,255,255,.12);
 }
 
-.hero h1 span { color: #aaa; }
+.hero h1 span {
+    color: #888;
+}
 
 .hero p {
-    color: #b0b0b0;
-    margin: 20px 0 32px;
+    color: #aaa;
+    font-size: 17px;
     line-height: 1.8;
-    font-size: 16px;
+    max-width: 620px;
+    margin: 25px auto 35px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
 .btn {
-    display: inline-block;
-    background: linear-gradient(135deg,#777,#414141);
-    color: white;
-    text-decoration: none;
-    padding: 15px 30px;
-    border: 1px solid #888;
+    padding: 15px 25px;
+    border: 1px solid #777;
     border-radius: 7px;
     font-weight: bold;
-    font-size: 13px;
-    letter-spacing: 1px;
-    transition: .35s;
-    position: relative;
-    overflow: hidden;
+    font-size: 14px;
+    transition: .3s;
+    display: inline-block;
 }
 
-.btn::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -120%;
-    width: 70%;
-    height: 100%;
-    background: linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);
-    transform: skewX(-25deg);
-    transition: .6s;
+.btn-primary {
+    background: #e5e5e5;
+    color: #080808;
+    border-color: #e5e5e5;
 }
-
-.btn:hover::before { left: 150%; }
 
 .btn:hover {
-    background: linear-gradient(135deg,#aaa,#555);
-    transform: translateY(-5px) scale(1.04);
-    box-shadow: 0 8px 35px rgba(220,220,220,.25);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(255,255,255,.12);
+}
+
+.btn-secondary {
+    color: white;
+    background: transparent;
 }
 
 section {
-    padding: 105px 8%;
-    text-align: center;
-}
-
-.section-title {
-    font-size: 36px;
-    margin-bottom: 15px;
-    letter-spacing: 2px;
-}
-
-.section-title span { color: #aaa; }
-
-.subtitle {
-    color: #999;
-    margin-bottom: 45px;
-    font-size: 14px;
-}
-
-.about { background: #111; }
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
-    gap: 22px;
-    max-width: 1050px;
+    padding: 100px 20px;
+    max-width: 1200px;
     margin: auto;
 }
 
+.section-label {
+    color: #888;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: clamp(30px, 5vw, 48px);
+    margin-bottom: 18px;
+}
+
+.section-description {
+    text-align: center;
+    color: #999;
+    max-width: 650px;
+    line-height: 1.7;
+    margin: 0 auto 50px;
+}
+
+.about-grid,
+.shop-grid,
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
 .card {
-    background: linear-gradient(145deg,#202020,#151515);
-    border: 1px solid #363636;
-    padding: 32px 22px;
-    border-radius: 12px;
-    transition: .4s;
-    position: relative;
-    overflow: hidden;
+    background: linear-gradient(145deg, #171717, #0d0d0d);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 30px;
+    transition: .35s;
 }
-
-.card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 1px;
-    background: linear-gradient(90deg,transparent,#fff,transparent);
-    transition: .6s;
-}
-
-.card:hover::before { left: 100%; }
 
 .card:hover {
-    border-color: #aaa;
-    transform: translateY(-10px) scale(1.025);
-    box-shadow: 0 15px 35px rgba(255,255,255,.08);
+    transform: translateY(-7px);
+    border-color: #777;
+    box-shadow: 0 12px 35px rgba(255,255,255,.05);
 }
 
-.emoji {
-    font-size: 36px;
-    margin-bottom: 18px;
-    transition: .3s;
+.card-symbol {
+    font-size: 30px;
+    margin-bottom: 20px;
+    color: #ddd;
 }
-
-.card:hover .emoji { transform: scale(1.2); }
 
 .card h3 {
-    margin-bottom: 12px;
-    font-size: 18px;
+    font-size: 20px;
+    margin-bottom: 13px;
 }
 
 .card p {
-    color: #aaa;
+    color: #999;
+    line-height: 1.7;
     font-size: 14px;
+}
+
+/* SHOP */
+
+.shop-section {
+    max-width: 100%;
+    background: #0c0c0c;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.shop-inner {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.shop-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 290px;
+}
+
+.shop-card .price {
+    font-size: 25px;
+    font-weight: 900;
+    margin: 18px 0;
+    color: #eee;
+}
+
+.shop-card .price small {
+    display: block;
+    font-size: 12px;
+    color: #888;
+    font-weight: normal;
+    margin-top: 7px;
+}
+
+.shop-card .btn {
+    margin-top: auto;
+    text-align: center;
+}
+
+.shop-note {
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+/* TEAM */
+
+.team-card {
+    text-align: center;
+}
+
+.team-icon {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    background: #222;
+    border: 1px solid #555;
+    border-radius: 50%;
+    font-size: 28px;
+}
+
+.team-role {
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 8px;
+    text-transform: uppercase;
+}
+
+.discord-section {
+    text-align: center;
+    padding: 100px 20px;
+    background: radial-gradient(ellipse at center, #202020, #080808 70%);
+}
+
+.discord-section h2 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin-bottom: 18px;
+}
+
+.discord-section p {
+    color: #999;
+    margin-bottom: 30px;
     line-height: 1.7;
 }
 
-.team { background: #080808; }
-
-.rank {
-    color: #bbb;
-    font-size: 12px;
-    margin-top: 12px;
-    letter-spacing: 1px;
-}
-
-.discord {
-    background: radial-gradient(ellipse at center,#303030,#151515 55%,#080808);
-}
-
-.discord p {
-    color: #bbb;
-    max-width: 600px;
-    margin: 20px auto 30px;
-    line-height: 1.8;
-}
-
 footer {
-    padding: 30px 15px;
+    padding: 30px 20px;
     text-align: center;
-    border-top: 1px solid #292929;
-    color: #888;
+    border-top: 1px solid var(--border);
+    color: #666;
     font-size: 12px;
+    line-height: 2;
 }
 
-/* Scroll-Animationen */
 .reveal {
     opacity: 0;
-    transform: translateY(45px);
+    transform: translateY(25px);
     transition: opacity .8s ease, transform .8s ease;
 }
 
@@ -331,35 +347,52 @@ footer {
     transform: translateY(0);
 }
 
-@media(max-width:700px) {
-    header {
-        padding: 12px 5%;
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow {
+    from { transform: translate(-60px, -20px) scale(.9); }
+    to { transform: translate(60px, 30px) scale(1.2); }
+}
+
+@media (max-width: 800px) {
+    .about-grid,
+    .shop-grid,
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav {
         flex-direction: column;
-        gap: 13px;
+        gap: 15px;
     }
 
     nav {
-        gap: 17px;
+        gap: 15px;
         flex-wrap: wrap;
         justify-content: center;
     }
 
-    nav a { font-size: 12px; }
-
-    .hero-logo {
-        width: 180px;
-        height: 180px;
+    nav a {
+        font-size: 12px;
     }
 
-    section { padding: 80px 6%; }
+    .hero h1 {
+        letter-spacing: -2px;
+    }
 }
 
-@media(prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
         scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
+    }
+    .reveal {
+        opacity: 1;
+        transform: none;
     }
 }
 </style>
@@ -368,108 +401,226 @@ footer {
 <body>
 
 <header>
-    <a class="brand" href="#start">
-        <img src="nova-logo.png" alt="NOVA Logo">
-        <span>NOVA VISUALS</span>
-    </a>
-
-    <nav>
-        <a href="#start">Startseite</a>
-        <a href="#about">Über uns</a>
-        <a href="#team">Team</a>
-        <a href="#discord">Discord</a>
-    </nav>
+    <div class="nav">
+        <div class="logo-text">✦ NOVA VISUALS</div>
+        <nav>
+            <a href="#start">Startseite</a>
+            <a href="#about">Über uns</a>
+            <a href="#shop">Shop</a>
+            <a href="#team">Team</a>
+            <a href="#discord">Discord</a>
+        </nav>
+    </div>
 </header>
 
-<main>
+<!-- STARTBILDSCHIRM -->
 
-<section class="hero" id="start">
-    <div class="tag">OFFICIAL NOVA VISUALS WEBSITE</div>
-    <img class="hero-logo" src="nova-logo.png" alt="NOVA Logo">
-    <h1>NOVA <span>VISUALS</span></h1>
-    <p>Deine Community rund um FiveM.<br>
-    Settings, Austausch und gemeinsame Leidenschaft.</p>
-    <a class="btn" href="#discord">COMMUNITY ENTDECKEN</a>
-</section>
+<div class="hero" id="start">
+    <div class="hero-content">
+        <div class="eyebrow">WELCOME TO NOVA VISUALS</div>
 
-<section class="about reveal" id="about">
-    <h2 class="section-title">ÜBER <span>UNS</span></h2>
-    <p class="subtitle">Lerne NOVA VISUALS kennen.</p>
+        <h1>✦ NOVA <span>VISUALS</span></h1>
 
-    <div class="cards">
+        <p>
+            Kreativität trifft auf Qualität.
+            Entdecke unsere Visuals und Designs
+            für deine FiveM-Community.
+        </p>
+
+        <div class="buttons">
+            <a class="btn btn-primary"
+               href="https://discord.gg/kk79YDFZhv"
+               target="_blank" rel="noopener">
+                Discord beitreten
+            </a>
+
+            <a class="btn btn-secondary" href="#shop">
+                Unsere Angebote entdecken
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- ÜBER UNS -->
+
+<section id="about" class="reveal">
+    <div class="section-label">WHO WE ARE</div>
+    <h2 class="section-title">Über NOVA VISUALS</h2>
+
+    <p class="section-description">
+        Wir stehen für Kreativität, Leidenschaft und hochwertige
+        visuelle Gestaltung. Unser Ziel ist es, Ideen in besondere
+        Designs zu verwandeln.
+    </p>
+
+    <div class="about-grid">
         <div class="card">
-            <div class="emoji">🎮</div>
-            <h3>FiveM Community</h3>
-            <p>Eine Community für alle, die sich für FiveM begeistern.</p>
+            <div class="card-symbol">✦</div>
+            <h3>Kreativität</h3>
+            <p>
+                Individuelle Ideen und Designs mit eigenem Charakter.
+            </p>
         </div>
 
         <div class="card">
-            <div class="emoji">⚙️</div>
-            <h3>Settings & Tipps</h3>
-            <p>Entdecke hilfreiche Tipps und tausche dich mit anderen aus.</p>
+            <div class="card-symbol">◇</div>
+            <h3>Qualität</h3>
+            <p>
+                Wir legen Wert auf saubere Arbeit und einen
+                professionellen Auftritt.
+            </p>
         </div>
 
         <div class="card">
-            <div class="emoji">🤝</div>
-            <h3>Community</h3>
-            <p>Gemeinsam helfen, lernen und NOVA VISUALS wachsen lassen.</p>
+            <div class="card-symbol">∞</div>
+            <h3>Leidenschaft</h3>
+            <p>
+                Mit Engagement und Motivation arbeiten wir an
+                unseren Projekten.
+            </p>
         </div>
     </div>
 </section>
 
-<section class="team reveal" id="team">
-    <h2 class="section-title">UNSER <span>TEAM</span></h2>
-    <p class="subtitle">Die Menschen hinter NOVA VISUALS.</p>
+<!-- SHOP -->
 
-    <div class="cards">
-        <div class="card">
-            <div class="emoji">👑</div>
-            <h3>Owner</h3>
-            <p>Loco</p>
-            <div class="rank">NOVA VISUALS</div>
+<div class="shop-section" id="shop">
+    <div class="shop-inner">
+        <section class="reveal">
+            <div class="section-label">OUR SERVICES</div>
+            <h2 class="section-title">Shop & Angebote</h2>
+
+            <p class="section-description">
+                Entdecke unsere Leistungen und finde das passende
+                Angebot für dein Projekt. Für individuelle Anfragen
+                kannst du uns jederzeit auf Discord kontaktieren.
+            </p>
+
+            <div class="shop-grid">
+
+                <div class="card shop-card">
+                    <div class="card-symbol">✧</div>
+                    <h3>Grafikdesign</h3>
+                    <p>
+                        Individuelle grafische Gestaltung für deinen
+                        Server und deine Community.
+                    </p>
+                    <div class="price">
+                        Auf Anfrage
+                        <small>Individuelles Angebot</small>
+                    </div>
+                    <a class="btn btn-secondary"
+                       href="https://discord.gg/kk79YDFZhv"
+                       target="_blank" rel="noopener">
+                        Jetzt anfragen
+                    </a>
+                </div>
+
+                <div class="card shop-card">
+                    <div class="card-symbol">◇</div>
+                    <h3>FiveM Visuals</h3>
+                    <p>
+                        Visuelle Gestaltung für deinen FiveM-Auftritt
+                        und deine Community.
+                    </p>
+                    <div class="price">
+                        Auf Anfrage
+                        <small>Individuelles Angebot</small>
+                    </div>
+                    <a class="btn btn-secondary"
+                       href="https://discord.gg/kk79YDFZhv"
+                       target="_blank" rel="noopener">
+                        Jetzt anfragen
+                    </a>
+                </div>
+
+                <div class="card shop-card">
+                    <div class="card-symbol">✦</div>
+                    <h3>Custom Design</h3>
+                    <p>
+                        Du hast eine eigene Idee? Wir besprechen
+                        gemeinsam deine Vorstellungen.
+                    </p>
+                    <div class="price">
+                        Auf Anfrage
+                        <small>Nach Absprache</small>
+                    </div>
+                    <a class="btn btn-secondary"
+                       href="https://discord.gg/kk79YDFZhv"
+                       target="_blank" rel="noopener">
+                        Projekt anfragen
+                    </a>
+                </div>
+
+            </div>
+
+            <p class="shop-note">
+                Preise und Umfang werden individuell vereinbart.
+            </p>
+        </section>
+    </div>
+</div>
+
+<!-- TEAM -->
+
+<section id="team" class="reveal">
+    <div class="section-label">THE PEOPLE BEHIND NOVA</div>
+    <h2 class="section-title">Unser Team</h2>
+
+    <p class="section-description">
+        Die Menschen hinter NOVA VISUALS.
+    </p>
+
+    <div class="team-grid">
+
+        <div class="card team-card">
+            <div class="team-icon">👑</div>
+            <h3>Loco</h3>
+            <div class="team-role">Owner</div>
         </div>
 
-        <div class="card">
-            <div class="emoji">👑</div>
-            <h3>Co Owner</h3>
-            <p>Juergen</p>
-            <div class="rank">NOVA VISUALS</div>
+        <div class="card team-card">
+            <div class="team-icon">💠</div>
+            <h3>Juergen</h3>
+            <div class="team-role">Co Owner</div>
         </div>
 
-        <div class="card">
-            <div class="emoji">💠</div>
-            <h3>Management</h3>
-            <p>Organisation und Verwaltung</p>
-            <div class="rank">NOVA VISUALS</div>
+        <div class="card team-card">
+            <div class="team-icon">🛡️</div>
+            <h3>Max</h3>
+            <div class="team-role">Administration</div>
         </div>
 
-        <div class="card">
-            <div class="emoji">🛡️</div>
-            <h3>Administration</h3>
-            <p>Max</p>
-            <div class="rank">NOVA VISUALS</div>
-        </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;text-align:center;">
+        <div class="card-symbol">💠</div>
+        <h3>Management</h3>
+        <p>Organisation und Verwaltung</p>
     </div>
 </section>
 
-<section class="discord reveal" id="discord">
-    <h2 class="section-title">WERDE TEIL VON <span>NOVA</span></h2>
-    <p>Du möchtest unserer Community beitreten?
-    Wir freuen uns auf dich! Entdecke NOVA VISUALS
-    und werde Teil unserer Gemeinschaft.</p>
+<!-- DISCORD -->
 
-    <a class="btn"
+<div class="discord-section reveal" id="discord">
+    <h2>Werde Teil von NOVA VISUALS</h2>
+
+    <p>
+        Du hast Fragen, möchtest ein Projekt starten oder
+        mehr über uns erfahren? Dann besuche unseren Discord.
+    </p>
+
+    <a class="btn btn-primary"
        href="https://discord.gg/kk79YDFZhv"
-       target="_blank"
-       rel="noopener">
-       DISCORD BEITRETEN
+       target="_blank" rel="noopener">
+        Unser Discord
     </a>
-</section>
-
-</main>
+</div>
 
 <footer>
-    © 2026 NOVA VISUALS · All Rights Reserved
+    <div class="logo-text">✦ NOVA VISUALS</div>
+    <p>© 2026 NOVA VISUALS. Alle Rechte vorbehalten.</p>
+    <p>Designed with passion.</p>
 </footer>
 
 <script>
@@ -482,8 +633,8 @@ const observer = new IntersectionObserver((entries) => {
     });
 }, { threshold: 0.12 });
 
-document.querySelectorAll(".reveal").forEach(section => {
-    observer.observe(section);
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
 });
 </script>
 
