@@ -469,6 +469,40 @@ footer img {
   transform: translateY(0);
 }
 
+/* SILBERNER MAUS-GLOW */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(220,220,220,.16) 0%,
+    rgba(180,180,180,.06) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity .25s ease;
+  will-change: left, top;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cursor-glow.active {
+    opacity: 1;
+  }
+}
+
+@media (hover: none) {
+  .cursor-glow {
+    display: none;
+  }
+}
+
 @media (max-width: 700px) {
   .navbar {
     flex-direction: column;
@@ -503,6 +537,10 @@ footer img {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  .cursor-glow {
+    display: none;
   }
 }
 </style>
@@ -681,6 +719,9 @@ footer img {
   <p>© 2026 NOVA VISUALS – Alle Rechte vorbehalten.</p>
 </footer>
 
+<!-- MAUS-GLOW -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
 <script>
 /* INTRO NACH 2 SEKUNDEN AUSBLENDEN */
 window.addEventListener("load", function() {
@@ -718,6 +759,17 @@ const observer = new IntersectionObserver(function(entries) {
 document.querySelectorAll(".reveal").forEach(function(element) {
   observer.observe(element);
 });
+
+/* SILBERNER MAUS-EFFEKT */
+const glow = document.getElementById("cursorGlow");
+
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  document.addEventListener("mousemove", function(e) {
+    glow.style.left = e.clientX + "px";
+    glow.style.top = e.clientY + "px";
+    glow.classList.add("active");
+  });
+}
 </script>
 
 </body>
